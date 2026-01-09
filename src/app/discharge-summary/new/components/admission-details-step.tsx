@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { format } from 'date-fns';
 import { Calendar as CalendarIcon } from 'lucide-react';
@@ -24,6 +25,8 @@ import { CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 
 export default function AdmissionDetailsStep() {
   const form = useFormContext();
+  const [admissionDateOpen, setAdmissionDateOpen] = useState(false);
+  const [dischargeDateOpen, setDischargeDateOpen] = useState(false);
 
   return (
     <>
@@ -64,7 +67,7 @@ export default function AdmissionDetailsStep() {
           render={({ field }) => (
             <FormItem className="flex flex-col">
               <FormLabel>Admission Date</FormLabel>
-              <Popover>
+              <Popover open={admissionDateOpen} onOpenChange={setAdmissionDateOpen}>
                 <PopoverTrigger asChild>
                   <FormControl>
                     <Button
@@ -87,7 +90,10 @@ export default function AdmissionDetailsStep() {
                   <Calendar
                     mode="single"
                     selected={field.value}
-                    onSelect={field.onChange}
+                    onSelect={(date) => {
+                      field.onChange(date);
+                      setAdmissionDateOpen(false);
+                    }}
                     disabled={(date) =>
                       date > new Date() || date < new Date('1900-01-01')
                     }
@@ -105,7 +111,7 @@ export default function AdmissionDetailsStep() {
           render={({ field }) => (
             <FormItem className="flex flex-col">
               <FormLabel>Discharge Date</FormLabel>
-              <Popover>
+              <Popover open={dischargeDateOpen} onOpenChange={setDischargeDateOpen}>
                 <PopoverTrigger asChild>
                   <FormControl>
                     <Button
@@ -128,7 +134,10 @@ export default function AdmissionDetailsStep() {
                   <Calendar
                     mode="single"
                     selected={field.value}
-                    onSelect={field.onChange}
+                    onSelect={(date) => {
+                      field.onChange(date);
+                      setDischargeDateOpen(false);
+                    }}
                     disabled={(date) =>
                       date > new Date() || date < new Date('1900-01-01')
                     }
