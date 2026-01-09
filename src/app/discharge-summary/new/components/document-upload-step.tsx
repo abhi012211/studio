@@ -11,6 +11,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { summarizeUploadedDocuments } from '@/ai/flows/summarize-uploaded-documents';
 import { toBase64 } from '@/lib/utils';
 import { FormField, FormItem, FormControl, FormLabel, FormMessage } from '@/components/ui/form';
+import { Separator } from '@/components/ui/separator';
 
 export default function DocumentUploadStep() {
   const { setValue, getValues, watch } = useFormContext();
