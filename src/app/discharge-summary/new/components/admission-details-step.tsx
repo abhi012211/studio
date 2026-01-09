@@ -25,8 +25,8 @@ import { CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 
 export default function AdmissionDetailsStep() {
   const form = useFormContext();
-  const [admissionDateOpen, setAdmissionDateOpen] = useState(false);
-  const [dischargeDateOpen, setDischargeDateOpen] = useState(false);
+  const [isAdmissionDateOpen, setAdmissionDateOpen] = useState(false);
+  const [isDischargeDateOpen, setDischargeDateOpen] = useState(false);
 
   return (
     <>
@@ -67,7 +67,7 @@ export default function AdmissionDetailsStep() {
           render={({ field }) => (
             <FormItem className="flex flex-col">
               <FormLabel>Admission Date</FormLabel>
-              <Popover open={admissionDateOpen} onOpenChange={setAdmissionDateOpen}>
+              <Popover open={isAdmissionDateOpen} onOpenChange={setAdmissionDateOpen}>
                 <PopoverTrigger asChild>
                   <FormControl>
                     <Button
@@ -111,7 +111,7 @@ export default function AdmissionDetailsStep() {
           render={({ field }) => (
             <FormItem className="flex flex-col">
               <FormLabel>Discharge Date</FormLabel>
-              <Popover open={dischargeDateOpen} onOpenChange={setDischargeDateOpen}>
+              <Popover open={isDischargeDateOpen} onOpenChange={setDischargeDateOpen}>
                 <PopoverTrigger asChild>
                   <FormControl>
                     <Button
